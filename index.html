@@ -62,18 +62,20 @@
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
       align-items: flex-start;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
     .kop h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
     .kop p { margin: 1px 0; font-size: 11px; color: #374151; }
     .kop-date {
+      min-width: 138px;
       text-align: right;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 2px;
+      gap: 3px;
+      white-space: nowrap;
     }
     .kop-date label { font-size: 11px; font-weight: 700; color: #111827; }
     .kop-date input.date-input {
@@ -90,8 +92,8 @@
       gap: 8px 12px;
       margin-bottom: 10px;
     }
-    .meta-grid label { display: block; font-size: 10.5px; color: #4b5563; margin-bottom: 2px; }
-    .meta-grid input {
+    .meta-card label { display: block; font-size: 10.5px; color: #4b5563; margin-bottom: 2px; }
+    .meta-card input {
       width: 100%;
       padding: 4px 6px;
       border: 1px solid #9ca3af;
@@ -209,6 +211,8 @@
     .sign-box { width: 210px; text-align: center; font-size: 11.5px; }
     .sign-space { height: 38px; }
     @media (max-width: 720px) {
+      .kop { flex-wrap: wrap; }
+      .kop-date { min-width: 0; align-items: flex-start; text-align: left; }
       .meta-grid, .summary { grid-template-columns: 1fr; }
     }
     @media print {
@@ -226,10 +230,24 @@
       .screen-only, input, select { display: none !important; }
       .print-only { display: inline; }
       .print-block { display: block; }
-      .kop { margin-bottom: 6px; padding-bottom: 5px; flex-wrap: nowrap; }
+      .kop {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+        flex-wrap: nowrap;
+        margin-bottom: 6px;
+        padding-bottom: 5px;
+      }
       .kop h1 { font-size: 16px; }
       .kop p { font-size: 9.5px; }
-      .kop-date { min-width: 115px; }
+      .kop-date {
+        min-width: 120px;
+        text-align: right;
+        align-items: flex-end;
+        white-space: nowrap;
+      }
+      .kop-date label { margin-bottom: 2px; font-size: 9.5px; }
       .meta-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -255,6 +273,7 @@
         word-wrap: break-word;
         overflow-wrap: anywhere;
       }
+      .num { white-space: normal; }
       .summary {
         display: grid;
         grid-template-columns: 0.82fr 1.18fr;
@@ -295,20 +314,20 @@
       <div class="meta-card">
         <label for="klien" class="screen-only">Kepada Yth. (Nama Klien)</label>
         <div class="lbl print-only print-block">Kepada Yth. (Nama Klien)</div>
-        <input id="klien" type="text" value="Bapak / Ibu Klien" />
-        <div class="val print-only print-block" id="p-klien">Bapak / Ibu Klien</div>
+        <input id="klien" type="text" value="Bapak Haris" />
+        <div class="val print-only print-block" id="p-klien">Bapak Haris</div>
       </div>
       <div class="meta-card">
         <label for="hp-klien" class="screen-only">No. HP / WhatsApp Klien</label>
         <div class="lbl print-only print-block">No. HP / WhatsApp Klien</div>
-        <input id="hp-klien" type="tel" placeholder="Contoh: 0812-xxxx-xxxx" />
-        <div class="val print-only print-block" id="p-hp-klien">-</div>
+        <input id="hp-klien" type="tel" value="085222488652" placeholder="Contoh: 0812-xxxx-xxxx" />
+        <div class="val print-only print-block" id="p-hp-klien">085222488652</div>
       </div>
       <div class="meta-card">
         <label for="lokasi" class="screen-only">Lokasi Proyek</label>
         <div class="lbl print-only print-block">Lokasi Proyek</div>
-        <input id="lokasi" type="text" value="Bekasi / Sekitarnya" />
-        <div class="val print-only print-block" id="p-lokasi">Bekasi / Sekitarnya</div>
+        <input id="lokasi" type="text" value="Bekasi" />
+        <div class="val print-only print-block" id="p-lokasi">Bekasi</div>
       </div>
     </div>
 
@@ -734,7 +753,7 @@
     }
 
     async function saveToGithub() {
-      const token = prompt('Masukkan GitHub Personal Access Token (admin):\n(Token tidak disimpan di halaman ini)');
+      const token = prompt('Masukkan GitHub Personal Access Token (editor/admin):\n(Token tidak disimpan di halaman ini)');
       if (!token) return;
 
       const apiUrl = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH;
