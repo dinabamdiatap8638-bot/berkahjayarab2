@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="id"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Surat Penawaran Harga &amp; RAB Kanopi - Berkah Jaya</title>
   <style>
-    @page { size: A4 portrait; margin: 8mm; }
+    @page { size: A4 portrait; margin: 7mm; }
     * { box-sizing: border-box; }
     body {
       font-family: Arial, Helvetica, sans-serif;
@@ -129,9 +130,10 @@
       border-radius: 3px;
       font-size: 11px;
     }
+    .print-only { display: none; }
     .summary {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: 0.85fr 1.15fr;
       gap: 10px;
       margin-top: 8px;
       page-break-inside: avoid;
@@ -210,7 +212,7 @@
       .meta-grid, .summary { grid-template-columns: 1fr; }
     }
     @media print {
-      body { background: #fff; padding: 0; font-size: 10.2px; line-height: 1.24; }
+      body { background: #fff; padding: 0; font-size: 9.5px; line-height: 1.25; }
       .sheet {
         border: 0;
         padding: 0;
@@ -219,25 +221,51 @@
         page-break-inside: avoid;
         break-inside: avoid;
       }
-      .table-wrap { overflow: visible; margin-bottom: 6px; }
-      table { min-width: 0; font-size: 9.8px; }
-      th, td { padding: 3px 4px; }
-      .kop { margin-bottom: 6px; padding-bottom: 5px; }
-      .meta-grid { gap: 4px 8px; margin-bottom: 6px; }
-      .summary { gap: 8px; margin-top: 6px; }
-      .box { padding: 6px 8px; font-size: 10px; }
-      .sign { margin-top: 8px; }
-      .sign-space { height: 28px; }
-      .bj-toolbar, .bj-btn-reset, .bj-btn-add, .bj-btn-del, th.col-act, td.col-act, .pct-warn { display: none !important; }
-      input, td input.cell-input, td input.item-input, td input.note-input,
-      .kop-date input.date-input, .mode-select, .pct-input, .term-note {
-        border: 0;
-        padding: 0;
-        background: transparent;
-        appearance: none;
-        -webkit-appearance: none;
+      .bj-toolbar, .bj-btn-reset, .bj-btn-add, .bj-btn-del,
+      th.col-act, td.col-act, .pct-warn,
+      .screen-only, input, select { display: none !important; }
+      .print-only { display: inline; }
+      .print-block { display: block; }
+      .kop { margin-bottom: 6px; padding-bottom: 5px; flex-wrap: nowrap; }
+      .kop h1 { font-size: 16px; }
+      .kop p { font-size: 9.5px; }
+      .kop-date { min-width: 115px; }
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px 10px;
+        margin-bottom: 8px;
       }
-      input::placeholder { color: transparent; }
+      .meta-card {
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        padding: 4px 7px;
+        background: #fafafa;
+      }
+      .meta-card .lbl { font-size: 8.5px; color: #4b5563; margin-bottom: 1px; }
+      .meta-card .val { font-size: 9.5px; font-weight: 700; color: #111827; word-break: break-word; }
+      .table-wrap { overflow: visible; margin-bottom: 8px; }
+      table {
+        table-layout: fixed;
+        width: 100%;
+        font-size: 9px;
+      }
+      th, td {
+        padding: 3.5px 5px;
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
+      }
+      .summary {
+        display: grid;
+        grid-template-columns: 0.82fr 1.18fr;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .box { padding: 7px 9px; font-size: 9.2px; }
+      .box h3 { font-size: 10px; }
+      .tot-main { font-size: 11.5px; }
+      .sign { margin-top: 10px; }
+      .sign-space { height: 34px; }
     }
   </style>
 </head>
@@ -258,22 +286,29 @@
       </div>
       <div class="kop-date">
         <label for="tgl-surat">Tanggal:</label>
-        <input id="tgl-surat" class="date-input" type="date" value="2026-12-27">
+        <input id="tgl-surat" class="date-input" type="date" value="2026-12-27" />
+        <span class="print-only print-block" id="p-tgl-surat" style="font-weight:700;">27/12/2026</span>
       </div>
     </div>
 
     <div class="meta-grid">
-      <div>
-        <label for="klien">Kepada Yth. (Nama Klien)</label>
-        <input id="klien" type="text" value="Bapak / Ibu Klien">
+      <div class="meta-card">
+        <label for="klien" class="screen-only">Kepada Yth. (Nama Klien)</label>
+        <div class="lbl print-only print-block">Kepada Yth. (Nama Klien)</div>
+        <input id="klien" type="text" value="Bapak / Ibu Klien" />
+        <div class="val print-only print-block" id="p-klien">Bapak / Ibu Klien</div>
       </div>
-      <div>
-        <label for="hp-klien">No. HP / WhatsApp Klien</label>
-        <input id="hp-klien" type="tel" placeholder="Contoh: 0812-xxxx-xxxx" value="">
+      <div class="meta-card">
+        <label for="hp-klien" class="screen-only">No. HP / WhatsApp Klien</label>
+        <div class="lbl print-only print-block">No. HP / WhatsApp Klien</div>
+        <input id="hp-klien" type="tel" placeholder="Contoh: 0812-xxxx-xxxx" />
+        <div class="val print-only print-block" id="p-hp-klien">-</div>
       </div>
-      <div>
-        <label for="lokasi">Lokasi Proyek</label>
-        <input id="lokasi" type="text" value="Bekasi / Sekitarnya">
+      <div class="meta-card">
+        <label for="lokasi" class="screen-only">Lokasi Proyek</label>
+        <div class="lbl print-only print-block">Lokasi Proyek</div>
+        <input id="lokasi" type="text" value="Bekasi / Sekitarnya" />
+        <div class="val print-only print-block" id="p-lokasi">Bekasi / Sekitarnya</div>
       </div>
     </div>
 
@@ -283,84 +318,189 @@
           <tr>
             <th class="center" style="width:36px;">No</th>
             <th>Uraian Pekerjaan &amp; Spesifikasi</th>
-            <th class="center" style="width:82px;">Volume</th>
-            <th class="center" style="width:62px;">Sat</th>
-            <th class="num" style="width:106px;">Harga Satuan</th>
-            <th class="num" style="width:112px;">Jumlah (Rp)</th>
-            <th style="width:140px;">Catatan Revisi</th>
+            <th class="center" style="width:72px;">Volume</th>
+            <th class="center" style="width:54px;">Sat</th>
+            <th class="num" style="width:98px;">Harga Satuan</th>
+            <th class="num" style="width:104px;">Jumlah (Rp)</th>
+            <th style="width:128px;">Catatan Revisi</th>
             <th class="center col-act" style="width:38px;">Aksi</th>
           </tr>
         </thead>
         <tbody id="rab-tbody">
           <tr class="item-row">
             <td class="center row-no">1</td>
-            <td><input class="item-input" type="text" value="Kanopi Depan - Atap uPVC Double Layer (6 x 1,15 m)"></td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="6.0"></td>
-            <td class="center"><input class="cell-input sat-input" type="text" value="m2"></td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1000000"></td>
-            <td class="num sub">Rp6.000.000</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." value=""></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">×</button></td>
+            <td>
+              <input class="item-input" type="text" value="Kanopi Depan - Atap uPVC Double Layer (6 x 1,15 m)" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input vol" type="number" step="0.01" value="6.9" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input sat-input" type="text" value="m2" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num">
+              <input class="cell-input price" type="number" step="1000" value="1000000" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num sub">Rp0</td>
+            <td>
+              <input class="note-input" type="text" placeholder="Catatan / revisi..." />
+              <span class="print-only"></span>
+            </td>
+            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
           </tr>
           <tr class="item-row">
             <td class="center row-no">2</td>
-            <td><input class="item-input" type="text" value="Tiang Hollow 100x100 + Baseplate (Depan)"></td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="2"></td>
-            <td class="center"><input class="cell-input sat-input" type="text" value="btg"></td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1150000"></td>
-            <td class="num sub">Rp2.300.000</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." value=""></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">×</button></td>
+            <td>
+              <input class="item-input" type="text" value="Tiang Hollow 100x100 + Baseplate (Depan)" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input vol" type="number" step="0.01" value="2" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input sat-input" type="text" value="btg" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num">
+              <input class="cell-input price" type="number" step="1000" value="1150000" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num sub">Rp0</td>
+            <td>
+              <input class="note-input" type="text" placeholder="Catatan / revisi..." />
+              <span class="print-only"></span>
+            </td>
+            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
           </tr>
           <tr class="item-row">
             <td class="center row-no">3</td>
-            <td><input class="item-input" type="text" value="Anchor Bolt (Depan)"></td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="8"></td>
-            <td class="center"><input class="cell-input sat-input" type="text" value="pcs"></td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="75000"></td>
-            <td class="num sub">Rp600.000</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." value=""></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">×</button></td>
+            <td>
+              <input class="item-input" type="text" value="Anchor Bolt (Depan)" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input vol" type="number" step="0.01" value="8" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input sat-input" type="text" value="pcs" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num">
+              <input class="cell-input price" type="number" step="1000" value="75000" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num sub">Rp0</td>
+            <td>
+              <input class="note-input" type="text" placeholder="Catatan / revisi..." />
+              <span class="print-only"></span>
+            </td>
+            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
           </tr>
           <tr class="item-row">
             <td class="center row-no">4</td>
-            <td><input class="item-input" type="text" value="Dinding Tembok (pasangan, plester, aci &amp; cat)"></td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="0"></td>
-            <td class="center"><input class="cell-input sat-input" type="text" value="m2"></td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1000000"></td>
+            <td>
+              <input class="item-input" type="text" value="Dinding Tembok (pasangan, plester, aci &amp; cat)" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input vol" type="number" step="0.01" value="0" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input sat-input" type="text" value="m2" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num">
+              <input class="cell-input price" type="number" step="1000" value="1000000" />
+              <span class="print-only"></span>
+            </td>
             <td class="num sub">Rp0</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." value=""></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">×</button></td>
+            <td>
+              <input class="note-input" type="text" placeholder="Catatan / revisi..." />
+              <span class="print-only"></span>
+            </td>
+            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
           </tr>
           <tr class="item-row">
             <td class="center row-no">5</td>
-            <td><input class="item-input" type="text" value="Kanopi Belakang - Atap uPVC Double Layer"></td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="0"></td>
-            <td class="center"><input class="cell-input sat-input" type="text" value="m2"></td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1000000"></td>
+            <td>
+              <input class="item-input" type="text" value="Kanopi Belakang - Atap uPVC Double Layer" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input vol" type="number" step="0.01" value="0" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input sat-input" type="text" value="m2" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num">
+              <input class="cell-input price" type="number" step="1000" value="1000000" />
+              <span class="print-only"></span>
+            </td>
             <td class="num sub">Rp0</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." value=""></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">×</button></td>
+            <td>
+              <input class="note-input" type="text" placeholder="Catatan / revisi..." />
+              <span class="print-only"></span>
+            </td>
+            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
           </tr>
           <tr class="item-row">
             <td class="center row-no">6</td>
-            <td><input class="item-input" type="text" value="Tiang Hollow 100x100 + Baseplate (Belakang)"></td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="2"></td>
-            <td class="center"><input class="cell-input sat-input" type="text" value="btg"></td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="1150000"></td>
-            <td class="num sub">Rp2.300.000</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." value=""></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">×</button></td>
+            <td>
+              <input class="item-input" type="text" value="Tiang Hollow 100x100 + Baseplate (Belakang)" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input vol" type="number" step="0.01" value="2" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input sat-input" type="text" value="btg" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num">
+              <input class="cell-input price" type="number" step="1000" value="1150000" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num sub">Rp0</td>
+            <td>
+              <input class="note-input" type="text" placeholder="Catatan / revisi..." />
+              <span class="print-only"></span>
+            </td>
+            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
           </tr>
           <tr class="item-row">
             <td class="center row-no">7</td>
-            <td><input class="item-input" type="text" value="Anchor Bolt (Belakang)"></td>
-            <td class="center"><input class="cell-input vol" type="number" step="0.01" value="8"></td>
-            <td class="center"><input class="cell-input sat-input" type="text" value="pcs"></td>
-            <td class="num"><input class="cell-input price" type="number" step="1000" value="75000"></td>
-            <td class="num sub">Rp600.000</td>
-            <td><input class="note-input" type="text" placeholder="Catatan / revisi..." value=""></td>
-            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">×</button></td>
+            <td>
+              <input class="item-input" type="text" value="Anchor Bolt (Belakang)" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input vol" type="number" step="0.01" value="8" />
+              <span class="print-only"></span>
+            </td>
+            <td class="center">
+              <input class="cell-input sat-input" type="text" value="pcs" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num">
+              <input class="cell-input price" type="number" step="1000" value="75000" />
+              <span class="print-only"></span>
+            </td>
+            <td class="num sub">Rp0</td>
+            <td>
+              <input class="note-input" type="text" placeholder="Catatan / revisi..." />
+              <span class="print-only"></span>
+            </td>
+            <td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>
           </tr>
         </tbody>
       </table>
@@ -369,35 +509,37 @@
     <div class="summary">
       <div class="box">
         <h3>Ringkasan Biaya</h3>
-        <div class="tot-line tot-main"><span>Total Keseluruhan</span><span id="grand-total">Rp11.800.000</span></div>
-        <div class="tot-line"><span>Skema</span><strong id="skema-label">DP Awal</strong></div>
+        <div class="tot-line tot-main"><span>Total Keseluruhan</span><span id="grand-total">Rp0</span></div>
+        <div class="tot-line"><span>Skema</span><strong id="skema-label">Tanpa DP</strong></div>
       </div>
       <div class="box">
         <div class="box-head">
           <h3>Termin Pembayaran</h3>
           <select id="mode-dp" class="mode-select" onchange="applyPaymentMode()">
-            <option value="tanpa_dp" selected="selected">Tanpa DP (40-50-10)</option>
+            <option value="tanpa_dp" selected>Tanpa DP (40-50-10)</option>
             <option value="dengan_dp">DP Awal (20-30-40-10)</option>
           </select>
+          <span class="print-only" style="font-weight:700;" id="p-mode-dp">Tanpa DP (40-50-10)</span>
         </div>
-        <div class="tot-line dp-only" id="row-dp" style="display: flex;">
-          <span class="term-left">DP Awal <input id="pct-dp" class="pct-input" type="number" min="0" max="100" step="1" value="20">%</span>
-          <strong id="val-dp">Rp2.360.000</strong>
-        </div>
-        <div class="tot-line">
-          <span class="term-left">Termin I <input id="pct-1" class="pct-input" type="number" min="0" max="100" step="1" value="30">% (Material &amp; Mulai)</span>
-          <strong id="val-1">Rp3.540.000</strong>
+        <div class="tot-line dp-only" id="row-dp">
+          <span class="term-left">DP Awal <input id="pct-dp" class="pct-input" type="number" min="0" max="100" step="1" value="0" /><span class="print-only" id="p-pct-dp">0</span>%</span>
+          <strong id="val-dp">Rp0</strong>
         </div>
         <div class="tot-line">
-          <span class="term-left">Termin II <input id="pct-2" class="pct-input" type="number" min="0" max="100" step="1" value="40">% (Progres 70-80%)</span>
-          <strong id="val-2">Rp4.720.000</strong>
+          <span class="term-left">Termin I <input id="pct-1" class="pct-input" type="number" min="0" max="100" step="1" value="40" /><span class="print-only" id="p-pct-1">40</span>% (Material &amp; Mulai)</span>
+          <strong id="val-1">Rp0</strong>
         </div>
         <div class="tot-line">
-          <span class="term-left">Pelunasan <input id="pct-3" class="pct-input" type="number" min="0" max="100" step="1" value="10">% (Serah Terima)</span>
-          <strong id="val-3">Rp1.180.000</strong>
+          <span class="term-left">Termin II <input id="pct-2" class="pct-input" type="number" min="0" max="100" step="1" value="50" /><span class="print-only" id="p-pct-2">50</span>% (Progres 70-80%)</span>
+          <strong id="val-2">Rp0</strong>
         </div>
-        <div id="pct-warn" class="pct-warn" style="display: none;">Total persentase saat ini: <span id="pct-sum">100</span>% (sebaiknya 100%)</div>
-        <input id="term-note" class="term-note" type="text" value="All-In Terima Beres — sesuai kesepakatan" placeholder="Catatan termin...">
+        <div class="tot-line">
+          <span class="term-left">Pelunasan <input id="pct-3" class="pct-input" type="number" min="0" max="100" step="1" value="10" /><span class="print-only" id="p-pct-3">10</span>% (Serah Terima)</span>
+          <strong id="val-3">Rp0</strong>
+        </div>
+        <div id="pct-warn" class="pct-warn">Total persentase saat ini: <span id="pct-sum">100</span>% (sebaiknya 100%)</div>
+        <input id="term-note" class="term-note" type="text" value="All-In Terima Beres — sesuai kesepakatan" placeholder="Catatan termin..." />
+        <div class="print-only print-block" id="p-term-note" style="margin-top:4px;font-style:italic;">All-In Terima Beres — sesuai kesepakatan</div>
       </div>
     </div>
 
@@ -417,11 +559,49 @@
     const GH_BRANCH = 'main';
 
     const fmtRp = (n) => 'Rp' + Math.round(n || 0).toLocaleString('id-ID');
+    const fmtNum = (n) => Math.round(n || 0).toLocaleString('id-ID');
     let currentTotal = 0;
 
+    function syncPrintTexts() {
+      const tgl = document.getElementById('tgl-surat').value || '';
+      const parts = tgl.split('-');
+      document.getElementById('p-tgl-surat').textContent =
+        parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : (tgl || '-');
+
+      document.getElementById('p-klien').textContent = document.getElementById('klien').value.trim() || '-';
+      document.getElementById('p-hp-klien').textContent = document.getElementById('hp-klien').value.trim() || '-';
+      document.getElementById('p-lokasi').textContent = document.getElementById('lokasi').value.trim() || '-';
+
+      const sel = document.getElementById('mode-dp');
+      document.getElementById('p-mode-dp').textContent = sel.options[sel.selectedIndex]?.text || '';
+      document.getElementById('p-pct-dp').textContent = document.getElementById('pct-dp').value || '0';
+      document.getElementById('p-pct-1').textContent = document.getElementById('pct-1').value || '0';
+      document.getElementById('p-pct-2').textContent = document.getElementById('pct-2').value || '0';
+      document.getElementById('p-pct-3').textContent = document.getElementById('pct-3').value || '0';
+      document.getElementById('p-term-note').textContent = document.getElementById('term-note').value.trim() || '';
+
+      document.querySelectorAll('#rab-tbody tr.item-row').forEach((row) => {
+        const tds = row.querySelectorAll('td');
+        const itemVal = row.querySelector('.item-input')?.value.trim() || '-';
+        const volVal = row.querySelector('.vol')?.value ?? '0';
+        const satVal = row.querySelector('.sat-input')?.value.trim() || '';
+        const priceVal = parseFloat(row.querySelector('.price')?.value) || 0;
+        const noteVal = row.querySelector('.note-input')?.value.trim() || '-';
+
+        tds[1].querySelector('.print-only').textContent = itemVal;
+        tds[2].querySelector('.print-only').textContent = String(volVal).replace('.', ',');
+        tds[3].querySelector('.print-only').textContent = satVal;
+        tds[4].querySelector('.print-only').textContent = fmtNum(priceVal);
+        tds[6].querySelector('.print-only').textContent = noteVal;
+      });
+    }
+
     function bindRow(tr) {
-      tr.querySelectorAll('.vol, .price').forEach((inp) => {
-        inp.addEventListener('input', recalculate);
+      tr.querySelectorAll('input').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          recalculate();
+          syncPrintTexts();
+        });
       });
     }
 
@@ -438,17 +618,18 @@
       tr.className = 'item-row';
       tr.innerHTML =
         '<td class="center row-no"></td>' +
-        '<td><input class="item-input" type="text" placeholder="Uraian pekerjaan..." /></td>' +
-        '<td class="center"><input class="cell-input vol" type="number" step="0.01" value="1" /></td>' +
-        '<td class="center"><input class="cell-input sat-input" type="text" value="unit" /></td>' +
-        '<td class="num"><input class="cell-input price" type="number" step="1000" value="0" /></td>' +
+        '<td><input class="item-input" type="text" placeholder="Uraian pekerjaan..." /><span class="print-only"></span></td>' +
+        '<td class="center"><input class="cell-input vol" type="number" step="0.01" value="1" /><span class="print-only"></span></td>' +
+        '<td class="center"><input class="cell-input sat-input" type="text" value="unit" /><span class="print-only"></span></td>' +
+        '<td class="num"><input class="cell-input price" type="number" step="1000" value="0" /><span class="print-only"></span></td>' +
         '<td class="num sub">Rp0</td>' +
-        '<td><input class="note-input" type="text" placeholder="Catatan / revisi..." /></td>' +
+        '<td><input class="note-input" type="text" placeholder="Catatan / revisi..." /><span class="print-only"></span></td>' +
         '<td class="center col-act"><button type="button" class="bj-btn-del" title="Hapus baris" onclick="removeRow(this)">&times;</button></td>';
       tbody.appendChild(tr);
       bindRow(tr);
       renumberRows();
       recalculate();
+      syncPrintTexts();
     }
 
     function removeRow(btn) {
@@ -457,6 +638,7 @@
       btn.closest('tr').remove();
       renumberRows();
       recalculate();
+      syncPrintTexts();
     }
 
     function applyPaymentMode() {
@@ -484,6 +666,7 @@
         label.textContent = 'Tanpa DP';
       }
       updateTerms();
+      syncPrintTexts();
     }
 
     function updateTerms() {
@@ -524,6 +707,7 @@
 
     function buildHtmlSnapshot() {
       recalculate();
+      syncPrintTexts();
       const clone = document.documentElement.cloneNode(true);
       clone.querySelectorAll('input').forEach((el) => {
         if (el.type === 'checkbox' || el.type === 'radio') {
@@ -584,12 +768,19 @@
     }
 
     document.querySelectorAll('#rab-tbody tr.item-row').forEach(bindRow);
-    ['pct-dp', 'pct-1', 'pct-2', 'pct-3'].forEach((id) => {
-      document.getElementById(id).addEventListener('input', updateTerms);
+    ['tgl-surat', 'klien', 'hp-klien', 'lokasi', 'term-note', 'pct-dp', 'pct-1', 'pct-2', 'pct-3'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        updateTerms();
+        syncPrintTexts();
+      });
+    });
+    window.addEventListener('beforeprint', () => {
+      recalculate();
+      syncPrintTexts();
     });
     renumberRows();
     recalculate();
+    syncPrintTexts();
   </script>
-
-
-</body></html>
+</body>
+</html>
